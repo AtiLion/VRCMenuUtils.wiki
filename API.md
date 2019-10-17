@@ -1,3 +1,7 @@
+# VRCMenuUtils API Docs
+#### Table of Contents
+* [VRCMenuUtilsAPI](#VRCMenuUtilsAPI)
+
 # VRCMenuUtilsAPI
 **Requires** The VRCMenuUtils namespace
 
