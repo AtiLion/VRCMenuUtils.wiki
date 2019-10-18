@@ -5,8 +5,37 @@
 # VRCMenuUtilsAPI
 **Requires** The VRCMenuUtils namespace
 
-## Functions
+## Properties
+#### bool IsIntialized
+Returns true if VRCMenuUtils is initalized.
+#### string Version
+Returns the version of VRCMenuUtils.
+#### VRCUiManager VRCUiManager
+Returns the instance of VRCUiManager.
+#### VRCUiPopupManager VRCUiPopupManager
+Returns the instance of VRCUiPopupManager.
 
+## Events
+#### Action<VRCUiPage> OnPageShown
+Called when a page is shown in the menu.
+```csharp
+VRCMenuUtils.OnPageShown += (VRCUiPage page) => {
+	// code
+};
+```
+
+## Coroutine Functions
+#### IEnumerator WaitForInit()
+Waits for VRCMenuUtils to initialize.
+```csharp
+IEnumerator func() {
+	yield return VRCMenuUtilsAPI.WaitForInit();
+
+	// Code
+}
+```
+
+## Functions
 #### void RunBeforeFlowManager(IEnumerator func)
 Executes a coroutine after the VRChat flow manager is disabled and before it is enabled again.
 > **Parameters**
@@ -18,7 +47,6 @@ IEnumerator testFunc() {
 
 VRCMenuUtilsAPI.RunBeforeFlowManager(testFunc());
 ```
-
 #### void ShowUIPage(VRCUiPage page, bool removeHeader, bool setupBody)
 Shows a specific VRCUiPage on the menu.
 > **Parameters**
@@ -30,7 +58,6 @@ VRCUiPage page = VRCMenuUtilsAPI.GetPage("SocialMenu");
 
 VRCMenuUtilsAPI.ShowUIPage(page, false, false);
 ```
-
 #### VRCUiPage GetPage(string pageId)
 Gets the VRCUiPage page of the specified pageId or null if he page is not found.
 > **Parameters**
@@ -40,7 +67,6 @@ Gets the VRCUiPage page of the specified pageId or null if he page is not found.
 ```csharp
 VRCUiPage page = VRCMenuUtilsAPI.GetPage("SocialMenu");
 ```
-
 #### void Alert(string title, string body, Action<VRCUiPopup> additionalSetup)
 Creates an alert popup in VRChat.
 > **Parameters**
@@ -50,7 +76,6 @@ Creates an alert popup in VRChat.
 ```csharp
 VRCMenuUtilsAPI.Alert("Test title", "Test body");
 ```
-
 #### void Alert(string title, string body, string middleButtonText, Action middleButtonAction, Action<VRCUiPopup> additionalSetup)
 Creates an alert popup in VRChat with one button.
 > **Parameters**
@@ -64,7 +89,6 @@ VRCMenuUtilsAPI.Alert("Test title", "Test body", "Button", () => {
 	// Code
 });
 ```
-
 #### void Alert(string title, string body, string leftButtonText, Action leftButtonAction, string rightButtonText, Action rightButtonAction, Action<VRCUiPopup> additionalSetup)
 Creates an alert popup in VRChat with 2 buttons.
 > **Parameters**
@@ -84,9 +108,66 @@ VRCMenuUtilsAPI.Alert("Test title", "Test body",
 	// Code
 });
 ```
-
 #### void HideCurrentPopup()
 Hides the current open popup/alert.
 ```csharp
 VRCMenuUtilsAPI.HideCurrentPopup()
+```
+#### void AddUserInfoButton(VRCEUiButton button)
+Adds a button to the UserInfo "More Menu".
+> **Parameters**
+> * button - The button to add to the menu
+```csharp
+VRCMenuUtilsAPI.AddUserInfoButton(new VRCEUiButton("btnName", new Vector2(0f, 0f), "Test Button"));
+```
+#### void AddUserInfoButton(Transform button)
+Adds a button to the UserInfo "More Menu".
+> **Parameters**
+> * button - The button to add to the menu
+```csharp
+VRCMenuUtilsAPI.AddUserInfoButton(btnTransform);
+```
+#### void AddUserInfoButton(string name, string text, Action clickAction)
+Adds a button to the UserInfo "More Menu".
+> **Parameters**
+> * name - The name of the button gameobject(needs to be unique)
+> * text - The text inside of the button that the user can see
+> * clickAction - The function to execute when the button is clicked
+```csharp
+VRCMenuUtilsAPI.AddUserInfoButton("testBtn", "Test Button", () => {
+	// Code
+});
+```
+#### void AddQuickMenuButton(VRCEUiQuickButton button)
+Adds a buton the the Quick Menu "More Menu"
+> **Parameters**
+> * button - The button to add to the menu
+```csharp
+VRCMenuUtilsAPI.AddQuickMenuButton(new VRCEUiQuickButton("btnText", new Vector2(0f, 0f), "Test Button", "Test tooltip"));
+```
+#### void AddQuickMenuButton(string name, string text, string tooltip, Action clickAction)
+Adds a buton the the Quick Menu "More Menu"
+> **Parameters**
+> * name - The name of the button gameobject(needs to be unique)
+> * text - The text inside of the button that the user can see
+> * tooltip - The tooltip description of the button that the user can see when hovering on it
+> * clickAction - The function to execute when the button is clicked
+```csharp
+VRCMenuUtilsAPI.AddQuickMenuButton("btnTest", "Test Button", "Test Tooltip", () => {
+	// Code
+});
+```
+#### void ShowQuickMenuPage(string page)
+Sets the current Quick Menu page to the specified ID.
+> **Parameters**
+> * page - The ID of the page to set the current Quick Menu to
+```csharp
+VRCMenuUtilsAPI.ShowQuickMenuPage("UserInteractMenu");
+```
+#### void ShowQuickMenuPage(Transform page)
+Sets the current Quick Menu page to the specified transform instance.
+> **Parameters**
+> * page - The transform instance to set the current Quick Menu to
+```csharp
+VRCMenuUtilsAPI.ShowQuickMenuPage(pageTransform);
 ```
