@@ -4,7 +4,7 @@
 #### Table of Contents
 * [Properties](#Properties)
 * [Events](#Events)
-* [Coroutine Functions]
+* [Coroutine Functions](#coroutine-functions)
 * [Functions](#Functions)
 
 ## Properties
