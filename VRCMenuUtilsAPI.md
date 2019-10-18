@@ -1,4 +1,4 @@
-# VRCMenuUtils API Docs
+# VRCMenuUtilsAPI Docs
 **Requires** The VRCMenuUtils namespace
 
 #### Table of Contents
