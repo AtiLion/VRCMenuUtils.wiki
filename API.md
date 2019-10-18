@@ -1,9 +1,11 @@
 # VRCMenuUtils API Docs
-#### Table of Contents
-* [VRCMenuUtilsAPI](#VRCMenuUtilsAPI)
-
-# VRCMenuUtilsAPI
 **Requires** The VRCMenuUtils namespace
+
+#### Table of Contents
+* [Properties](#Properties)
+* [Events](#Events)
+* [Coroutine Functions]
+* [Functions](#Functions)
 
 ## Properties
 #### bool IsIntialized
