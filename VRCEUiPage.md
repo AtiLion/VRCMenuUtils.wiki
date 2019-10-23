@@ -55,6 +55,8 @@ page.OnpageDeatvitvated += () {
 ## Component Functions
 #### void AddChild(Transform child)
 Sets the passed Transform's parent to the page.
+> **Parameters**
+> * child - The transform who's parent to set to the current page
 ```csharp
 VRCEUiPage page = new VRCEUiPage("pgeTest", "Test Page");
 
