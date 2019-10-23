@@ -7,6 +7,7 @@
 * [UI Objects](#ui-objects)
 * [Component Properties](#component-properties)
 * [Component Events](#component-events)
+* [Component Functions](#component-functions)
 
 #### VRCEUiPage(string name, string displayName)
 Creates a new menu page.
